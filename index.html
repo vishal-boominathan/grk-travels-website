@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24" id="theme-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.R.K Travels - Premium Taxi & Tariffs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .yellow-underline::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #fbc02d;
+            margin: 8px auto 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans transition-colors duration-300 dark:bg-slate-900 dark:text-gray-100">
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/917825006700" target="_blank" class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:bg-green-600 transition-colors">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+917825006700" class="w-12 h-12 bg-slate-900 text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:bg-black dark:bg-yellow-500 dark:text-slate-950 dark:hover:bg-yellow-400 transition-colors">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <!-- Header Navigation Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-40 transition-colors duration-300 dark:bg-slate-950 dark:border-b dark:border-slate-800">
+        <div class="max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between mx-auto">
+            
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-yellow-500 rounded-full flex items-center justify-center text-white shadow-sm shrink-0">
+                    <i class="fas fa-taxi text-xl"></i>
+                </div>
+                <div class="flex flex-col justify-center leading-none">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight text-blue-900 dark:text-white">G.R.K <span class="text-yellow-500">TRAVELS</span></span>
+                    <span class="text-[9px] text-gray-500 dark:text-gray-400 font-bold tracking-wider uppercase mt-1">Prop: R.Raja Durai</span>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-700 dark:text-gray-300">
+                <a href="#home" class="hover:text-yellow-500 transition-colors">Home</a>
+                <a href="#tariffs" class="hover:text-yellow-500 transition-colors">Tariffs</a>
+                <a href="#why-us" class="hover:text-yellow-500 transition-colors">Why Us</a>
+                <a href="#reviews" class="hover:text-yellow-500 transition-colors">Reviews</a>
+                <a href="#location" class="hover:text-yellow-500 transition-colors">Our Location</a>
+            </nav>
+            
+            <div class="flex items-center gap-3 sm:gap-6">
+                <!-- Updated: Removed the call icon and displayed the raw text number across all views -->
+                <a href="tel:+917825006700" class="font-bold text-gray-900 hover:text-yellow-600 dark:text-white dark:hover:text-yellow-400 text-sm sm:text-base transition-colors">
+                    78250 06700
+                </a>
+                
+                <button onclick="toggleTheme()" type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-yellow-400 flex items-center justify-center shadow-inner transition-all" title="Toggle Theme">
+                    <i id="theme-icon" class="fas fa-moon text-base sm:text-lg"></i>
+                </button>
+
+                <button onclick="toggleMobileMenu()" type="button" class="md:hidden w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-yellow-500">
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-950 border-t border-gray-100 dark:border-slate-800 px-4 py-4 space-y-3 shadow-inner">
+            <a href="#home" onclick="toggleMobileMenu()" class="block font-medium py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">Home</a>
+            <a href="#tariffs" onclick="toggleMobileMenu()" class="block font-medium py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">Tariffs</a>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block font-medium py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">Why Us</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block font-medium py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">Reviews</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block font-medium py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">Our Location</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-cover bg-center min-h-[620px] flex items-center py-8 sm:py-12" style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            
+            <div class="text-white space-y-4 sm:space-y-6 text-center lg:text-left">
+                <span class="inline-block bg-yellow-500/20 text-yellow-400 font-bold px-4 py-1.5 rounded-full border border-yellow-500/30 text-xs sm:text-sm tracking-wide uppercase">
+                    Sri Uthukadu Mariamman Thunai
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black leading-tight">
+                    Premium Taxi & Fleet Booking <br><span class="text-yellow-400">At Just 14 Rs Per Km</span>
+                </h1>
+                <p class="text-gray-200 text-sm sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Reliable round trips, localized airport transfers, and railway station services. Based out of Guduvanchery, servicing across major outstation routes. No hidden pricing.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm text-yellow-400 font-semibold">
+                    <span><i class="fas fa-route mr-1"></i> Round Trip Specials</span>
+                    <span><i class="fas fa-plane mr-1"></i> Airport Transfers</span>
+                    <span><i class="fas fa-train mr-1"></i> Railway Cabs</span>
+                </div>
+                
+                <!-- Action Buttons: 1x2 layout -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2 w-full max-w-md mx-auto lg:mx-0">
+                    <a href="tel:7825006700" class="w-full sm:w-auto bg-[#e6af12] text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg hover:bg-yellow-400 transition-all text-center flex items-center justify-center">
+                        Call 7825006700
+                    </a>
+                    <a href="https://wa.me/917825006700" class="w-full sm:w-auto bg-[#10b981] text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:bg-emerald-600 transition-all flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-lg"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Booking Form Card -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl max-w-lg mx-auto lg:ml-auto w-full text-gray-800 dark:text-gray-100 transition-colors duration-300">
+                <div class="flex border-b border-gray-100 dark:border-slate-700 mb-4 sm:mb-6 text-xs sm:text-sm" id="form-tabs">
+                    <button type="button" onclick="switchTab('round')" id="tab-round" class="w-1/3 text-center pb-3 font-bold text-yellow-500 border-b-2 border-yellow-500 flex items-center justify-center gap-1">
+                        <i class="fas fa-route"></i> <span class="hidden xs:inline">Round Trip</span><span class="xs:hidden">Round</span>
+                    </button>
+                    <button type="button" onclick="switchTab('airport')" id="tab-airport" class="w-1/3 text-center pb-3 font-bold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex items-center justify-center gap-1">
+                        <i class="fas fa-plane"></i> Airport
+                    </button>
+                    <button type="button" onclick="switchTab('railway')" id="tab-railway" class="w-1/3 text-center pb-3 font-bold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex items-center justify-center gap-1">
+                        <i class="fas fa-train"></i> Railway
+                    </button>
+                </div>
+                
+                <form id="booking-form" class="space-y-4" onsubmit="handleFormSubmit(event);">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-user mr-1 text-yellow-500"></i> Name</label>
+                            <input type="text" id="cust-name" required placeholder="Enter Name" class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-phone mr-1 text-yellow-500"></i> Mobile</label>
+                            <input type="tel" id="cust-phone" required placeholder="Enter Mobile" class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-map-marker-alt mr-1 text-yellow-500"></i> Pickup Location</label>
+                        <input type="text" id="pickup-input" required placeholder="Enter Pickup Location" class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-map-pin mr-1 text-yellow-500"></i> Drop Location</label>
+                        <input type="text" id="drop-input" required placeholder="Enter Drop Location" class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-calendar-alt mr-1 text-yellow-500"></i> Pickup Date & Time</label>
+                            <input type="datetime-local" id="pickup-time" required class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"><i class="fas fa-history mr-1 text-yellow-500"></i> Return Date & Time</label>
+                            <input type="datetime-local" id="return-time" class="w-full px-3 py-2 border border-gray-200 dark:border-slate-600 dark:bg-slate-700 rounded-lg text-sm bg-gray-50 focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2">Select your cab</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="cab-selection-container">
+                            <div onclick="selectCabCard(this, 'Any Sedan - 14 Rs/Km')" class="cab-card border-2 border-yellow-500 bg-yellow-50/30 dark:bg-yellow-500/10 rounded-xl py-3 px-1 text-center cursor-pointer transition-all">
+                                <span class="block text-[11px] font-bold text-yellow-600 dark:text-yellow-400 mb-1">14 ₹/Km</span>
+                                <span class="block text-[10px] font-bold tracking-tight uppercase text-slate-900 dark:text-white">Any Sedan</span>
+                            </div>
+                            <div onclick="selectCabCard(this, 'Any SUV - 19 Rs/Km')" class="cab-card border border-gray-200 dark:border-slate-600 rounded-xl py-3 px-1 text-center cursor-pointer transition-all hover:border-yellow-500">
+                                <span class="block text-[11px] font-bold text-yellow-600 dark:text-yellow-400 mb-1">19 ₹/Km</span>
+                                <span class="block text-[10px] font-bold tracking-tight uppercase text-slate-900 dark:text-white">Any SUV</span>
+                            </div>
+                            <div onclick="selectCabCard(this, 'Toyota Innova - 20 Rs/Km')" class="cab-card border border-gray-200 dark:border-slate-600 rounded-xl py-3 px-1 text-center cursor-pointer transition-all hover:border-yellow-500">
+                                <span class="block text-[11px] font-bold text-yellow-600 dark:text-yellow-400 mb-1">20 ₹/Km</span>
+                                <span class="block text-[10px] font-bold tracking-tight uppercase text-slate-900 dark:text-white">Innova</span>
+                            </div>
+                            <div onclick="selectCabCard(this, 'Innova Crysta - 22 Rs/Km')" class="cab-card border border-gray-200 dark:border-slate-600 rounded-xl py-3 px-1 text-center cursor-pointer transition-all hover:border-yellow-500">
+                                <span class="block text-[11px] font-bold text-yellow-600 dark:text-yellow-400 mb-1">22 ₹/Km</span>
+                                <span class="block text-[10px] font-bold tracking-tight uppercase text-slate-900 dark:text-white">Crysta</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selected-cab-value" value="Any Sedan - 14 Rs/Km">
+                    </div>
+
+                    <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-extrabold uppercase text-xs tracking-wider py-4 rounded-xl shadow-md transition-colors mt-2">
+                        GET ESTIMATION
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tariffs Section -->
+    <section id="tariffs" class="py-12 sm:py-16 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white text-center yellow-underline mb-8 sm:mb-12">Our Tariffs</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-slate-700 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 flex items-center justify-center p-2">
+                            <img src="https://i.pinimg.com/736x/ef/bc/8a/efbc8aae796627101be74b3f92983d19.jpg" alt="Maruti Suzuki Ciaz Premium Sedan" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-950 dark:text-white leading-tight">Any Sedan</h3>
+                            <span class="text-xs text-gray-400 dark:text-gray-500 block mb-3">(Etios, Ciaz, Dzire)</span>
+                            <div class="space-y-2 text-sm border-t border-gray-100 dark:border-slate-700/50 pt-3">
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Capacity:</span><span class="font-semibold text-gray-800 dark:text-gray-200">4 + 1 Seats</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Driver Beta:</span><span class="font-semibold text-gray-800 dark:text-gray-200">Rs. 500 / Day</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-gray-100/60 dark:bg-slate-700/40 border-t border-gray-200/40 dark:border-slate-700/50 flex items-center justify-between">
+                        <span class="text-xs font-bold tracking-wide uppercase text-gray-400 dark:text-gray-500">Outstation Rate</span>
+                        <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">Rs. 14 / Km</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-slate-700 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 flex items-center justify-center p-2">
+                            <img src="https://i.pinimg.com/736x/47/0a/1b/470a1bf7aa23e9b1c8325046f72a51c3.jpg" alt="Mahindra Xylo Multi Purpose SUV" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-950 dark:text-white leading-tight">Any SUV</h3>
+                            <span class="text-xs text-gray-400 dark:text-gray-500 block mb-3">(Ertiga, Xylo, Carens)</span>
+                            <div class="space-y-2 text-sm border-t border-gray-100 dark:border-slate-700/50 pt-3">
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Capacity:</span><span class="font-semibold text-gray-800 dark:text-gray-200">7 + 1 Seats</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Driver Beta:</span><span class="font-semibold text-gray-800 dark:text-gray-200">Rs. 600 / Day</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-gray-100/60 dark:bg-slate-700/40 border-t border-gray-200/40 dark:border-slate-700/50 flex items-center justify-between">
+                        <span class="text-xs font-bold tracking-wide uppercase text-gray-400 dark:text-gray-500">Outstation Rate</span>
+                        <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">Rs. 19 / Km</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-slate-700 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 flex items-center justify-center p-2">
+                            <img src="https://i.pinimg.com/736x/25/35/95/2535955e20fb48c641d897a442d1a247.jpg" alt="Toyota Innova MPV Premium Fleet" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-950 dark:text-white leading-tight">Toyota Innova</h3>
+                            <span class="text-xs text-gray-400 dark:text-gray-500 block mb-3">(Classic Fleet Comfort)</span>
+                            <div class="space-y-2 text-sm border-t border-gray-100 dark:border-slate-700/50 pt-3">
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Capacity:</span><span class="font-semibold text-gray-800 dark:text-gray-200">7 + 1 Seats</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Driver Beta:</span><span class="font-semibold text-gray-800 dark:text-gray-200">Rs. 600 / Day</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-gray-100/60 dark:bg-slate-700/40 border-t border-gray-200/40 dark:border-slate-700/50 flex items-center justify-between">
+                        <span class="text-xs font-bold tracking-wide uppercase text-gray-400 dark:text-gray-500">Outstation Rate</span>
+                        <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">Rs. 20 / Km</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-slate-700 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 flex items-center justify-center p-2">
+                            <img src="https://i.pinimg.com/1200x/0f/0c/52/0f0c52ff78fe80cadf144da21a7b0fef.jpg" alt="Toyota Innova Crysta Executive Luxury Fleet" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-950 dark:text-white leading-tight">Innova Crysta</h3>
+                            <span class="text-xs text-gray-400 dark:text-gray-500 block mb-3">(Premium Executive Travel)</span>
+                            <div class="space-y-2 text-sm border-t border-gray-100 dark:border-slate-700/50 pt-3">
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Capacity:</span><span class="font-semibold text-gray-800 dark:text-gray-200">7 + 1 Seats</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Driver Beta:</span><span class="font-semibold text-gray-800 dark:text-gray-200">Rs. 700 / Day</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-gray-100/60 dark:bg-slate-700/40 border-t border-gray-200/40 dark:border-slate-700/50 flex items-center justify-between">
+                        <span class="text-xs font-bold tracking-wide uppercase text-gray-400 dark:text-gray-500">Outstation Rate</span>
+                        <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">Rs. 22 / Km</span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-[11px] text-gray-400 text-right mt-4 italic">* Toll fees, parking charges, and cross state permits are calculated as extras.</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-12 sm:py-16 bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white yellow-underline mb-8 sm:mb-12">Why Choose Us</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col items-center">
+                    <div class="w-12 h-12 flex items-center justify-center text-2xl text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-slate-700 rounded-xl mb-4">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Honest Pricing</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        We deliver localized custom rate structures for round trips and point-to-point drops.
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col items-center">
+                    <div class="w-12 h-12 flex items-center justify-center text-2xl text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-slate-700 rounded-xl mb-4">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Verified Drivers</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Highly professional chauffeurs thoroughly skilled across South Indian roads.
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col items-center">
+                    <div class="w-12 h-12 flex items-center justify-center text-2xl text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-slate-700 rounded-xl mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Punctual Rides</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Timeliness guaranteed. We arrive early or exactly on schedule at your pickup address.
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col items-center">
+                    <div class="w-12 h-12 flex items-center justify-center text-2xl text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-slate-700 rounded-xl mb-4">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">24/7 Availability</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Our administrative logistics line is wide open around the clock for client modifications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="reviews" class="py-12 sm:py-16 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white yellow-underline mb-8 sm:mb-12">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 relative text-left flex flex-col justify-between">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-sm italic text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            "Excellent timely station drop from Guduvanchery. The vehicle was perfectly clean and modern. Great driving!"
+                        </p>
+                    </div>
+                    <span class="block font-bold text-xs text-gray-900 dark:text-white">- Arun Prakash</span>
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-gray-100 dark:text-slate-700 text-3xl pointer-events-none"></i>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 relative text-left flex flex-col justify-between">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-sm italic text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            "Booked G.R.K Travels for an outstation round trip family package. Extremely reliable service and smooth operations."
+                        </p>
+                    </div>
+                    <span class="block font-bold text-xs text-gray-900 dark:text-white">- Lakshmi Menon</span>
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-gray-100 dark:text-slate-700 text-3xl pointer-events-none"></i>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 relative text-left flex flex-col justify-between">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-sm italic text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            "Professional business setup. The response time over phone call is immediate and hassle-free."
+                        </p>
+                    </div>
+                    <span class="block font-bold text-xs text-gray-900 dark:text-white">- Karthik S</span>
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-gray-100 dark:text-slate-700 text-3xl pointer-events-none"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Location Section Wrap -->
+    <section id="location" class="py-12 sm:py-16 bg-gray-50 dark:bg-slate-950 transition-colors duration-300 border-t border-gray-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white yellow-underline">Our Location</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-3 max-w-md mx-auto">
+                    Visit our administrative booking setup or plan your direct travels out of Guduvanchery.
+                </p>
+            </div>
+            
+            <div class="w-full h-[300px] sm:h-[400px] rounded-2xl overflow-hidden shadow-md border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-1.5">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3890.342938!2d80.06484!3d12.857348!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDUxJzI2LjUiTiA4MMKwMDMnNTMuNCJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
+                    class="w-full h-full rounded-xl border-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-gray-400 pt-12 pb-8 border-t border-slate-800 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-white">
+                    <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-taxi text-sm"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-tight">G.R.K <span class="text-yellow-500">TRAVELS</span></span>
+                </div>
+                <p class="text-sm leading-relaxed text-gray-400">
+                    Your premium travel partner based out of Guduvanchery. We are committed to providing safe, punctual, and reliable travel configurations at optimal regional market pricing.
+                </p>
+                <div class="text-xs font-semibold text-gray-500">
+                    <i class="fas fa-map-marker-alt text-yellow-500 mr-1"></i> Plot No : 59, Lakshmi Nagar, Ragaventhra Colony, Guduvanchery - 603 202.
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-3">Navigation Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#tariffs" class="hover:text-white transition-colors">Tariffs</a></li>
+                    <li><a href="#why-us" class="hover:text-white transition-colors">Why Us</a></li>
+                    <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+                    <li><a href="#location" class="hover:text-white transition-colors">Our Location</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h3 class="text-white font-bold text-lg">Contact Details</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-yellow-500 shrink-0"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <span class="block text-[11px] text-gray-500 uppercase font-bold">Primary Support</span>
+                            <a href="tel:+917825006700" class="text-white hover:underline font-semibold">+91 78250 06700</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-yellow-500 shrink-0"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <span class="block text-[11px] text-gray-500 uppercase font-bold">WhatsApp Dispatch</span>
+                            <a href="https://wa.me/917825006700" class="text-white hover:underline font-semibold">+91 78250 06700</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-slate-800 text-center text-xs text-gray-500">
+            &copy; 2026 G.R.K Travels. All Rights Reserved. Sri Uthukadu Mariamman Thunai.
+        </div>
+    </footer>
+
+    <!-- Script Configuration -->
+    <script>
+        let activeTab = 'round';
+
+        // ... Keep existing menu, tabs, theme and handleFormSubmit functions unaltered ...
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fas fa-times text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fas fa-bars text-xl";
+            }
+        }
+
+        function switchTab(type) {
+            activeTab = type;
+            const tabRound = document.getElementById('tab-round');
+            const tabAirport = document.getElementById('tab-airport');
+            const tabRailway = document.getElementById('tab-railway');
+            
+            const pickupInput = document.getElementById('pickup-input');
+            const dropInput = document.getElementById('drop-input');
+
+            [tabRound, tabAirport, tabRailway].forEach(tab => {
+                tab.className = "w-1/3 text-center pb-3 font-bold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex items-center justify-center gap-1";
+            });
+
+            if (type === 'round') {
+                tabRound.className = "w-1/3 text-center pb-3 font-bold text-yellow-500 border-b-2 border-yellow-500 flex items-center justify-center gap-1";
+                pickupInput.placeholder = "Enter Pickup Location";
+                dropInput.placeholder = "Enter Drop Location";
+            } else if (type === 'airport') {
+                tabAirport.className = "w-1/3 text-center pb-3 font-bold text-yellow-500 border-b-2 border-yellow-500 flex items-center justify-center gap-1";
+                pickupInput.placeholder = "Enter Pickup Address or Terminal";
+                dropInput.placeholder = "Enter Drop Address or Terminal";
+            } else if (type === 'railway') {
+                tabRailway.className = "w-1/3 text-center pb-3 font-bold text-yellow-500 border-b-2 border-yellow-500 flex items-center justify-center gap-1";
+                pickupInput.placeholder = "Enter Pickup Station Name";
+                dropInput.placeholder = "Enter Drop Destination Address";
+            }
+        }
+
+        function selectCabCard(element, val) {
+            const cards = document.querySelectorAll('.cab-card');
+            cards.forEach(card => {
+                card.classList.remove('border-2', 'border-yellow-500', 'bg-yellow-50/30', 'dark:bg-yellow-500/10');
+                card.classList.add('border', 'border-gray-200', 'dark:border-slate-600');
+            });
+
+            element.classList.remove('border', 'border-gray-200', 'dark:border-slate-600');
+            element.classList.add('border-2', 'border-yellow-500', 'bg-yellow-50/30', 'dark:bg-yellow-500/10');
+
+            document.getElementById('selected-cab-value').value = val;
+        }
+
+        function toggleTheme() {
+            const root = document.getElementById('theme-root');
+            const icon = document.getElementById('theme-icon');
+            
+            if (root.classList.contains('dark')) {
+                root.classList.remove('dark');
+                icon.className = "fas fa-moon text-lg";
+            } else {
+                root.classList.add('dark');
+                icon.className = "fas fa-sun text-lg";
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const pickup = document.getElementById('pickup-input').value;
+            const drop = document.getElementById('drop-input').value;
+            const datetimeInput = document.getElementById('pickup-time').value;
+            const cabSelection = document.getElementById('selected-cab-value').value;
+
+            let tripTypeLabel = "Round Trip Booking";
+            if(activeTab === 'airport') tripTypeLabel = "Airport Cab Transfer";
+            if(activeTab === 'railway') tripTypeLabel = "Railway Station Connection";
+
+            let message = `*Booking Request - G.R.K Travels*\n\n`;
+            message += `*Category:* ${tripTypeLabel}\n`;
+            message += `*Name:* ${name}\n`;
+            message += `*Mobile:* ${phone}\n`;
+            message += `*Pickup:* ${pickup}\n`;
+            message += `*Drop:* ${drop}\n`;
+            message += `*Scheduled Schedule:* ${datetimeInput}\n`;
+            message += `*Fleet Selected:* ${cabSelection}`;
+
+            const whatsappNumber = "917825006700";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
